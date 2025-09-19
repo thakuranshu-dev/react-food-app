@@ -1,9 +1,20 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
-import {Header} from './components/header/Header'
+import {Header} from './components/header/Header';
+import {Sidebar} from './components/sidebar/Sidebar';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [sidebar, setSidebar] = useState(false);
+
+  useEffect(()=>console.log(sidebar),[sidebar]);
+
+  function showSidebar(){
+    if(sidebar){
+      setSidebar(false);
+    }else{
+      setSidebar(true);
+    }
+  }
 
   return (
     <>
@@ -21,6 +32,18 @@ function App() {
           Featured Reataurant
         </div>
       </div>
+
+      <div className='sidebar'
+      
+    >
+    <Sidebar />
+    </div>
+    
+    <button 
+      onClick={()=> sidebar ? setSidebar(false) : setSidebar(true)}
+    >
+      A
+    </button>
     </>
   )
 }
